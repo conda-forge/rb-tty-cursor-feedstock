@@ -1,0 +1,57 @@
+schema_version: 1
+
+context:
+  name: tty-cursor
+  version: "0.7.1"
+  ruby_min: "3.3"
+
+package:
+  name: rb-tty-cursor
+  version: ${{ version }}
+
+source:
+  url: https://rubygems.org/downloads/${{ name }}-${{ version }}.gem
+  sha256: 79534185e6a777888d88628b14b6a1fdf5154a603f285f80b1753e1908e0bf48
+
+build:
+  number: 3
+  noarch: generic
+  script:
+    - gem install -N -l -V --norc --ignore-dependencies ${{ name }}-${{ version }}.gem
+    - gem unpack ${{ name }}-${{ version }}.gem
+
+requirements:
+  host:
+    - ruby ${{ ruby_min }}.*
+  run:
+    - ruby >=${{ ruby_min }}
+
+tests:
+  - package_contents:
+      files:
+        - share/rubygems/gems/${{ name }}-${{ version }}/lib/tty-cursor.rb
+        - share/rubygems/specifications/${{ name }}-${{ version }}.gemspec
+  - script:
+      - ruby -r tty-cursor -e 'exit 0'
+    requirements:
+      run:
+        - ruby ${{ ruby_min }}.*
+  - script:
+      - ruby -r tty-cursor -e 'exit 0'
+    requirements:
+      run:
+        - ruby 4.0.*
+
+about:
+  homepage: https://rubygems.org/gems/tty-cursor
+  license: MIT
+  license_file: ${{ name }}-${{ version }}/LICENSE.txt
+  summary: The purpose of this library is to move the terminal cursor around and manipulate text by using intuitive method calls.
+  documentation: https://www.rubydoc.info/gems/tty-cursor
+  repository: https://github.com/piotrmurach/tty-cursor
+
+extra:
+  recipe-maintainers:
+    - mxr-conda
+    - sodre
+    - conda-forge/ruby
